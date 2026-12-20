@@ -113,3 +113,7 @@ adb -d sideload lineage-24.0-*-ellis-signed.zip
 - Measured (am start -W, cold, 3 runs): Spotify open ~1.86 s before the
   play-only pass, ~1.87 s after; no change. Free RAM 0.90 -> 1.00 GB. The real
   win was storage (100% full -> 15.7 GB free), not launch time.
+- Spotify Offline mode turned on (works once playback is local to the phone).
+- Wallpaper & style > Icons = Minimal (themed icons). The launcher only themes
+  home-screen icons; the app drawer stays full color, and this home screen
+  has no icons, so there's no visible change.
