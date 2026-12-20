@@ -43,3 +43,29 @@ fastboot reboot recovery
 adb -d sideload lineage-24.0-*-ellis-signed.zip
 # On phone: add-ons prompt -> No; Reboot system now
 ```
+
+## Music-player setup (done)
+
+- Aurora Store 4.8.4 from F-Droid (SHA-256 checked against F-Droid index-v2),
+  `adb install`; Spotify installed through Aurora (anonymous login).
+- `scripts/music-mode.sh apply devices/ellis-disabled-apps.txt`
+  (animations 0, 21 apps disabled, wireless debugging off, scans off).
+  Note: it had wireless debugging ON from tapping "allow connections" in
+  dev options. music-mode turns it off.
+- Spotify allowed in background:
+  `dumpsys deviceidle whitelist +com.spotify.music` and
+  `cmd appops set com.spotify.music RUN_ANY_IN_BACKGROUND allow`.
+
+## Hermes skin
+
+- Accent: `settings put secure theme_customization_overlay_packages
+  '{"android.theme.customization.system_palette":"E8AA42","android.theme.customization.theme_style":"TONAL_SPOT","android.theme.customization.color_source":"preset"}'`
+  Dark + Lineage black theme were already on.
+- Wallpaper: `uv run scripts/hermes-wallpaper.py 720x1600 out.png`, push to
+  /sdcard/Pictures, media-scan. No shell command sets wallpapers, and the
+  picker needs the Gallery (Glimpse) which music-mode disables. Worked:
+  `pm enable org.lineageos.glimpse`, then
+  `am start -n org.lineageos.glimpse/.SetWallpaperActivity -a android.intent.action.ATTACH_DATA -d content://media/external/images/media/<id> -t image/png --grant-read-uri-permission`
+  (get <id> with `content query --uri content://media/external/images/media --projection _id:_display_name`),
+  tap Set wallpaper > Home and lock screen, then disable Glimpse again.
+  Gold accent stayed after setting the wallpaper.
