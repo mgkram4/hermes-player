@@ -9,7 +9,7 @@ use it: it starts by cloning this repo.
 I want to turn my old Android phone into a stripped-down offline Spotify
 player with the Hermes theme. Phone: [brand/model if known].
 
-Clone https://github.com/mgkram4/android-music-player (or use my local copy
+Clone https://github.com/mgkram4/hermes-player (or use my local copy
 if it already exists) and read README.md, MANUAL-STEPS.md and every file in
 devices/ before doing anything. Make sure `adb` and `fastboot` are installed
 (`brew install android-platform-tools` on a Mac).

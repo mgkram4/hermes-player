@@ -1,7 +1,10 @@
-# Android → offline Spotify music player
+# Hermes Player
 
-Turn an old Android phone into a stripped-down device that only plays
-downloaded Spotify music (USB-C headphones or Bluetooth).
+Turn an old Android into an offline Spotify player with LineageOS + a Hermes
+theme. A stripped-down device that only plays downloaded Spotify music
+(USB-C headphones or Bluetooth), fast, with the Hermes look.
+
+Hand it to an agent: paste `PROMPT.md`. Phone-side steps: `MANUAL-STEPS.md`.
 
 First done on a Moto G Pure, Dec 20 2026: see `devices/ellis-moto-g-pure.md`.
 
