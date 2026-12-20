@@ -69,3 +69,13 @@ adb -d sideload lineage-24.0-*-ellis-signed.zip
   (get <id> with `content query --uri content://media/external/images/media --projection _id:_display_name`),
   tap Set wallpaper > Home and lock screen, then disable Glimpse again.
   Gold accent stayed after setting the wallpaper.
+
+## Hermes skin v2 ("godly", hermesagent.com style)
+
+- `uv run scripts/hermes-wallpaper-godly.py 720x1600 blue|black out.png`
+  Uses the engraved multi-armed Hermes hero art from hermesagent.com (Nous
+  Research's art: downloaded at run time, personal use, gitignored).
+- Set the blue one on home + lock (same Glimpse trick as above); accent
+  palette 2B2BF0 (comes out as a soft periwinkle with TONAL_SPOT).
+- Screen must be awake/unlocked before launching SetWallpaperActivity,
+  otherwise it opens behind the lock screen and vanishes.
