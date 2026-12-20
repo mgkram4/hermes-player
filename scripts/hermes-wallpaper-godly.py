@@ -42,7 +42,7 @@ if not os.path.exists(CACHE):
 art = Image.open(CACHE).convert("L")
 
 canvas = Image.new("RGB", (w, h), BG)
-cx, cy = w // 2, int(h * 0.45)
+cx, cy = w // 2, int(h * 0.40)
 
 # 1. Full-screen light rays from the center (the "glory"), faint, behind art.
 rays = Image.new("L", (w, h), 0)
@@ -77,11 +77,12 @@ art = art.resize((aw, ah), Image.LANCZOS)
 # crush the art's near-black background to true black, boost the engraving
 art = art.point(lambda v: 0 if v < 40 else min(255, int((v - 40) * 255 / 170)))
 mask = art.point(lambda v: min(255, int(v * 1.5)))
-# feather the rectangular edges so no box outline shows
+# round, feathered mask: kills the square engraved backdrop at the corners
 edge = Image.new("L", (aw, ah), 0)
-m = int(aw * 0.07)
-ImageDraw.Draw(edge).rectangle([m, m, aw - m, ah - m], fill=255)
-edge = edge.filter(ImageFilter.GaussianBlur(m * 0.6))
+r = int(aw * 0.40)
+ecx, ecy = aw // 2, int(ah * 0.47)
+ImageDraw.Draw(edge).ellipse([ecx - r, ecy - r, ecx + r, ecy + r], fill=255)
+edge = edge.filter(ImageFilter.GaussianBlur(aw * 0.06))
 mask = Image.composite(mask, Image.new("L", (aw, ah), 0), edge)
 colored = ImageOps.colorize(art, black=BG, white=LIGHT)
 canvas.paste(colored, (cx - aw // 2, cy - ah // 2), mask)
@@ -96,7 +97,7 @@ def font(px, idx=10):  # 10 = Ultra Light
         return ImageFont.load_default()
 
 f_big = font(int(W * 0.13) * S)
-y = int(h * 0.80)
+y = int(h * 0.665)
 for word in ("HERMES", "AGENT"):
     tw = d.textlength(word, font=f_big)
     d.text(((w - tw) / 2, y), word, font=f_big, fill=LIGHT)

@@ -79,3 +79,17 @@ adb -d sideload lineage-24.0-*-ellis-signed.zip
   palette 2B2BF0 (comes out as a soft periwinkle with TONAL_SPOT).
 - Screen must be awake/unlocked before launching SetWallpaperActivity,
   otherwise it opens behind the lock screen and vanishes.
+
+## Whole-phone theme pass
+
+- Wallpaper v2: figure centered at 40% height, wordmark at 66.5% (clears
+  the lock-screen charging text), round feathered mask (no square backdrop).
+- Gesture navigation (pill instead of 3 buttons):
+  `cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural`
+- Device + Bluetooth name "Hermes": `settings put global device_name Hermes`,
+  `cmd bluetooth_manager set-name Hermes`
+- Status bar declutter: `settings put secure icon_blacklist rotate,headset,volume,vibrate,alarm_clock,ime,nfc,hotspot,cast`
+- Doesn't work from adb: themed icons (launcher grid_control provider is
+  signature-protected), lock screen owner text (no longer shown on A17).
+- Boot animation needs root + remount of /system (userdebug build allows
+  `adb root`), not done.
