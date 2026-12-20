@@ -110,3 +110,6 @@ adb -d sideload lineage-24.0-*-ellis-signed.zip
 - Spotify: Autoplay, Canvas, music/other videos, Connect control and
   devices-on-other-networks off. Offline mode is greyed out while the phone
   is remote-controlling another Spotify device; toggle it when playing locally.
+- Measured (am start -W, cold, 3 runs): Spotify open ~1.86 s before the
+  play-only pass, ~1.87 s after; no change. Free RAM 0.90 -> 1.00 GB. The real
+  win was storage (100% full -> 15.7 GB free), not launch time.
