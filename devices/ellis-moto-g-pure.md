@@ -93,3 +93,20 @@ adb -d sideload lineage-24.0-*-ellis-signed.zip
   signature-protected), lock screen owner text (no longer shown on A17).
 - Boot animation needs root + remount of /system (userdebug build allows
   `adb root`), not done.
+
+## Play-only mode (speed pass)
+
+- Phone was 100% full from Lossless downloads (21.7 GB). Fix: Spotify
+  download quality = Very high, Settings > Storage > Remove all downloads,
+  re-download on Wi-Fi (1,300+ songs = 6.3 GB). The in-place "update existing
+  downloads" swap stalls on a full phone.
+- `cmd package compile -m speed -f` for com.spotify.music, launcher3, systemui.
+- Aurora Store disabled (re-enable to update Spotify).
+- Lower render resolution: `wm size 576x1280; wm density 224`
+  (undo: `wm size reset; wm density reset`).
+- `device_config put activity_manager max_cached_processes 8`,
+  spell checker off, extra apps in `ellis-play-only-extra.txt` disabled.
+- Battery saver auto-on at any level: `settings put global low_power_trigger_level 100`.
+- Spotify: Autoplay, Canvas, music/other videos, Connect control and
+  devices-on-other-networks off. Offline mode is greyed out while the phone
+  is remote-controlling another Spotify device; toggle it when playing locally.

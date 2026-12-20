@@ -1,0 +1,11 @@
+# play-only extras (disabled after the music library is downloaded)
+com.android.printspooler
+com.android.providers.calendar
+com.android.dynsystem
+com.android.avatarpicker
+com.android.devicediagnostics
+com.android.eyedropper
+com.android.systemui.plugin.globalactions.wallet
+com.qualcomm.qti.poweroffalarm
+org.lineageos.backgrounds
+com.android.healthconnect.controller
