@@ -51,12 +51,18 @@ a USB **data** cable.
 
 ## Music-player setup (after first boot)
 
-TODO: fill in once completed on the Moto G Pure: Aurora Store → Spotify,
-disable extra apps, download quality, airplane-mode routine.
+Exact commands for the Moto G Pure are in `devices/ellis-moto-g-pure.md`.
 
-Plan:
-- Setup wizard: Wi-Fi only, skip everything else.
-- Install Aurora Store (Play Store client, anonymous login), then Spotify.
+- Setup wizard: Wi-Fi only, skip everything else. Re-enable USB debugging
+  and set the USB mode to "File transfer".
+- Install Aurora Store (Play Store client, anonymous login) from F-Droid with
+  `adb install`, then Spotify through it.
+- `scripts/music-mode.sh apply devices/<codename>-disabled-apps.txt`:
+  animations off, unneeded apps disabled (reversible with `undo`), wireless
+  debugging + background scans off.
+- Let Spotify run in the background:
+  `adb shell dumpsys deviceidle whitelist +com.spotify.music` and
+  `adb shell cmd appops set com.spotify.music RUN_ANY_IN_BACKGROUND allow`.
 - Spotify: Settings > Audio quality > Download = Very high; download playlists.
 - Airplane mode most of the time; Wi-Fi every ~2-3 weeks (30-day check-in).
 - Optional: Screen/App pinning to lock to Spotify.
@@ -68,6 +74,14 @@ Plan:
 - Banking / Play Integrity apps may refuse to run. Spotify is fine.
 - Don't relock the bootloader on a custom ROM (can brick).
 - Back to stock = manufacturer firmware tools (per-device, a hassle).
+
+## Hermes theme (optional)
+
+- `uv run scripts/hermes-wallpaper-godly.py 720x1600 blue out.png`: engraved
+  Hermes art in the hermesagent.com style (art is Nous Research's, downloaded
+  at run time and not stored in this repo). `scripts/hermes-wallpaper.py` is
+  an original black-and-gold alternative.
+- Accent color, gesture nav, device name, status bar: see the device log.
 
 ## Repo layout
 
