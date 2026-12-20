@@ -117,3 +117,6 @@ adb -d sideload lineage-24.0-*-ellis-signed.zip
 - Wallpaper & style > Icons = Minimal (themed icons). The launcher only themes
   home-screen icons; the app drawer stays full color, and this home screen
   has no icons, so there's no visible change.
+- No SIM, so the empty signal bars were hidden: added
+  `mobile,call_strength,ims_volte,volte,vowifi` to `settings secure icon_blacklist`
+  (undo: remove those entries).
